@@ -415,6 +415,17 @@ export function ReserveDialog({ selection, pixInicial = false, alreadyMine, onCl
                   </a>
                 ) : null}
               </div>
+              {gift?.link && !pix && reserva !== "ja-escolhido" ? (
+                <a
+                  href={gift.link}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-ink/15 px-6 text-[15px] font-semibold transition-colors hover:border-ink/40"
+                >
+                  Ver o presente na loja{gift.loja ? ` (${gift.loja})` : ""}
+                  <ExternalIcon className="size-4" />
+                </a>
+              ) : null}
             </div>
           ) : null}
 
@@ -440,26 +451,26 @@ export function ReserveDialog({ selection, pixInicial = false, alreadyMine, onCl
                 {gift && !pix ? " O link da loja é só uma sugestão: você pode comprar onde preferir." : ""}
               </p>
               <div className="mt-5 grid gap-2">
-                {waUrl ? (
-                  <a
-                    href={waUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-whatsapp px-6 font-semibold text-white"
-                  >
-                    <WhatsappIcon className="size-5" />
-                    Abrir o WhatsApp de novo
-                  </a>
-                ) : null}
                 {gift?.link && !pix ? (
                   <a
                     href={gift.link}
                     target="_blank"
                     rel="noopener noreferrer nofollow"
-                    className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-ink/15 px-6 font-semibold"
+                    className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-ink px-6 font-semibold text-paper transition hover:-translate-y-0.5 hover:bg-accent"
                   >
-                    Ver sugestão na loja
+                    Comprar na loja{gift.loja ? ` (${gift.loja})` : ""}
                     <ExternalIcon className="size-4" />
+                  </a>
+                ) : null}
+                {waUrl ? (
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-whatsapp/40 px-6 font-semibold text-ink"
+                  >
+                    <WhatsappIcon className="size-5 text-whatsapp" />
+                    Abrir o WhatsApp de novo
                   </a>
                 ) : null}
                 <button

@@ -51,8 +51,9 @@ export function montarMensagem(dados: Confirmacao): string {
   return linhas.join("\n");
 }
 
+// Direto no api.whatsapp.com: o redirecionamento do wa.me troca os emojis por "�" na mensagem.
 export function linkWhatsapp(numero: string, texto: string): string {
-  return `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+  return `https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(texto)}`;
 }
 
 export function whatsappValido(numero: string): boolean {

@@ -75,7 +75,9 @@ export function GiftCard({ gift, categoryName, chosenByMe, onChoose, onChoosePix
         ) : null}
       </div>
 
-      <div className={`flex flex-1 flex-col p-5 transition duration-500 ${taken ? "opacity-60 grayscale" : ""}`}>
+      <div className="flex flex-1 flex-col p-5">
+        {/* Só o texto fica apagado: os botões de quem escolheu (loja e WhatsApp) continuam fáceis de achar. */}
+        <div className={`transition duration-500 ${taken ? "opacity-60 grayscale" : ""}`}>
         <h3 className="font-display text-xl leading-snug font-medium">{gift.nome}</h3>
         {gift.cor ? (
           <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-stone-soft px-2.5 py-1 text-xs font-medium text-ink-soft">
@@ -84,9 +86,10 @@ export function GiftCard({ gift, categoryName, chosenByMe, onChoose, onChoosePix
           </p>
         ) : null}
         {gift.descricao ? <p className="mt-3 text-[15px] leading-relaxed text-muted">{gift.descricao}</p> : null}
+        </div>
 
         <div className="mt-auto pt-5">
-          <div className="flex items-end justify-between gap-3 border-t border-line pt-4 text-xs text-muted">
+          <div className={`flex items-end justify-between gap-3 border-t border-line pt-4 text-xs text-muted ${taken ? "opacity-60 grayscale" : ""}`}>
             <p>
               Valor de referência
               <span className="block text-base font-semibold text-ink">{price ?? "A confirmar"}</span>
@@ -128,8 +131,18 @@ export function GiftCard({ gift, categoryName, chosenByMe, onChoose, onChoosePix
                 Em dúvida? Presentear com Pix
               </button>
             ) : null}
-            {gift.link ? (
-              <div className="flex flex-col items-center text-sm">
+            {gift.link && chosenByMe ? (
+              <a
+                href={gift.link}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-4 text-[15px] font-semibold text-paper transition hover:-translate-y-0.5 hover:bg-accent"
+              >
+                Comprar na loja{gift.loja ? ` (${gift.loja})` : ""}
+                <ExternalIcon className="size-4" />
+              </a>
+            ) : gift.link ? (
+              <div className={`flex flex-col items-center text-sm ${reserved ? "opacity-60" : ""}`}>
                 <a
                   href={gift.link}
                   target="_blank"
