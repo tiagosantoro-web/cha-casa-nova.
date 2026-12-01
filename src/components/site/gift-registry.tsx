@@ -10,7 +10,15 @@ import { Reveal } from "./reveal";
 import { PRESENCE_EVENT, PresenceButton } from "./presence-button";
 import { ReserveDialog, type Selecao } from "./reserve-dialog";
 
-const STORAGE_KEY = "cha-casa-nova:minhas-escolhas";
+type Situacao = "todos" | "disponiveis" | "escolhidos";
+
+const SITUACOES: { id: Situacao; nome: string }[] = [
+  { id: "todos", nome: "Todos" },
+  { id: "disponiveis", nome: "Disponíveis" },
+  { id: "escolhidos", nome: "Já escolhidos" },
+];
+
+const STORAGE_KEY ="cha-casa-nova:minhas-escolhas";
 const CHOICES_EVENT = "cha-casa-nova:escolhas";
 let memoryChoices = "[]";
 
@@ -65,7 +73,7 @@ export function GiftRegistry({ fotos }: { fotos: Record<string, string> }) {
     [fotos, reservados],
   );
   const [active, setActive] = useState<string>("todos");
-  const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const [situacao, setSituacao] = useState<Situacao>("todos");
   const [selected, setSelected] = useState<Selecao | null>(null);
   // true = o convidado abriu pelo "Em dúvida? Presentear com Pix".
   const [pixInicial, setPixInicial] = useState(false);
@@ -86,8 +94,16 @@ export function GiftRegistry({ fotos }: { fotos: Record<string, string> }) {
   const chosenGifts = presentes.filter((gift) => myChoices.includes(gift.id));
 
   const visibleCategories = categorias.filter((category) => active === "todos" || category.slug === active);
-  const giftsFor = (slug: string) =>
-    presentes.filter((gift) => gift.categoria === slug && (!onlyAvailable || !gift.escolhido));
+  // "Já escolhido" = reservado por alguém na planilha ou escolhido neste aparelho.
+  const isTaken = (gift: (typeof presentes)[number]) => gift.escolhido || myChoices.includes(gift.id);
+  const matches = (gift: (typeof presentes)[number]) =>
+    situacao === "todos" || (situacao === "escolhidos" ? isTaken(gift) : !isTaken(gift));
+  const giftsFor = (slug: string) => presentes.filter((gift) => gift.categoria === slug && matches(gift));
+  const contagem: Record<Situacao, number> = {
+    todos: presentes.length,
+    disponiveis: presentes.filter((gift) => !isTaken(gift)).length,
+    escolhidos: presentes.filter(isTaken).length,
+  };
 
   return (
     <section id="presentes" className="scroll-mt-4 bg-paper pb-24 pt-16 sm:pt-24">
@@ -147,23 +163,40 @@ export function GiftRegistry({ fotos }: { fotos: Record<string, string> }) {
               );
             })}
           </div>
-          <label className="mt-2 inline-flex min-h-8 cursor-pointer items-center gap-2 text-sm font-medium text-ink-soft">
-            <input
-              type="checkbox"
-              checked={onlyAvailable}
-              onChange={(event) => setOnlyAvailable(event.target.checked)}
-              className="size-4 accent-accent"
-            />
-            Mostrar só os disponíveis
-          </label>
+          <div className="-mx-1 mt-2 flex gap-1 overflow-x-auto [scrollbar-width:none]" role="group" aria-label="Filtrar por situação">
+            {SITUACOES.map((opcao) => {
+              const ativa = situacao === opcao.id;
+              return (
+                <button
+                  key={opcao.id}
+                  type="button"
+                  aria-pressed={ativa}
+                  onClick={() => setSituacao(opcao.id)}
+                  className={`inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-[13px] font-semibold transition-colors ${
+                    ativa ? "bg-accent-soft text-accent-ink ring-1 ring-accent/40" : "text-ink-soft hover:bg-card"
+                  }`}
+                >
+                  {opcao.nome}
+                  <span className={`rounded-full px-1.5 text-[11px] ${ativa ? "bg-card" : "bg-stone-soft"}`}>{contagem[opcao.id]}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="mt-10 space-y-16">
+          {situacao === "escolhidos" && !visibleCategories.some((category) => giftsFor(category.slug).length) ? (
+            <p className="rounded-2xl border border-dashed border-line px-5 py-6 text-muted">
+              Nenhum presente foi escolhido {active === "todos" ? "ainda" : "nesta categoria ainda"}. Que tal ser o primeiro?
+            </p>
+          ) : null}
           {visibleCategories.map((category, categoryIndex) => {
             const list = giftsFor(category.slug);
             const total = presentes.filter((gift) => gift.categoria === category.slug);
             if (!total.length) return null;
-            const free = total.filter((gift) => !gift.escolhido).length;
+            // No filtro "Já escolhidos", categoria sem nenhum escolhido nem aparece.
+            if (situacao === "escolhidos" && !list.length) return null;
+            const free = total.filter((gift) => !isTaken(gift)).length;
             // A piada do carro entra no meio da lista (depois da categoria do meio).
             const piadaAqui = categoryIndex === Math.max(0, Math.ceil(visibleCategories.length / 2) - 1);
             return (
@@ -206,7 +239,7 @@ export function GiftRegistry({ fotos }: { fotos: Record<string, string> }) {
                   </p>
                 )}
               </div>
-              {piadaAqui ? <CarJoke /> : null}
+              {piadaAqui && situacao !== "escolhidos" ? <CarJoke /> : null}
               </Fragment>
             );
           })}
