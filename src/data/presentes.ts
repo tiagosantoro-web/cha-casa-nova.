@@ -26,6 +26,9 @@ const CONSULTA = "2026-11-19";
 const CONSULTA_NOVOS = "2026-11-21";
 // Ajustes de 22/11/2026: ferro a vapor (Fast Shop, 110 V), kits de difusor e prendedores e jogo de pratos pretos.
 const CONSULTA_22 = "2026-11-22";
+// Troca de 01/12/2026: os 7 itens abaixo de R$ 50 ainda não escolhidos viraram versões melhores
+// (conferidos na Amazon: produto, cor, estoque, preço e avaliações).
+const CONSULTA_DEZ = "2026-12-01";
 
 export const presentes: Presente[] = [
   // COZINHA ------------------------------------------------------------
@@ -370,20 +373,20 @@ export const presentes: Presente[] = [
   },
   {
     id: "tapete-banheiro", categoria: "banheiro", escolhido: false,
-    nome: "Tapetes de banheiro (kit com 2)", cor: "Preto",
-    descricao: "Decolab Super Soft, antiderrapantes.",
-    preco: 3238, consultadoEm: CONSULTA, loja: "Amazon",
-    link: "https://www.amazon.com.br/dp/B0FWNBF7Q5",
-    outraLoja: "Amazon (kit com 5, algodão)", outroLink: "https://www.amazon.com.br/dp/B0B2G2XTXY", outroPreco: 6201,
+    nome: "Tapetes de banheiro 100% algodão (kit com 5)", cor: "Preto",
+    descricao: "ToalhaShow Paris, grossos (550 g/m²), 45 x 70 cm, com antiderrapante.",
+    preco: 6545, consultadoEm: CONSULTA_DEZ, loja: "Amazon",
+    link: "https://www.amazon.com.br/dp/B0B2G2XTXY",
+    outraLoja: null, outroLink: null, outroPreco: null,
     imagem: "/presentes/tapete-banheiro.jpg",
   },
   {
     id: "kit-acessorios-banheiro", categoria: "banheiro", escolhido: false,
-    nome: "Kit de acessórios de parede 5 peças", cor: "Preto fosco",
-    descricao: "MetalCromo: toalheiros, papeleira e cabide, alumínio e inox com pintura epóxi.",
-    preco: 4290, consultadoEm: CONSULTA, loja: "Amazon",
-    link: "https://www.amazon.com.br/Acess%C3%B3rios-Banheiro-Preto-Fosco-Pe%C3%A7as/dp/B081FBTR46",
-    outraLoja: null, outroLink: null, outroPreco: null,
+    nome: "Kit de acessórios de parede em inox 304 (5 peças)", cor: "Preto fosco",
+    descricao: "Toalheiro de 40 cm, toalheiro de rosto, porta-papel e 2 ganchos, em aço inox 304. Acompanha parafusos e buchas.",
+    preco: 14432, consultadoEm: CONSULTA_DEZ, loja: "Amazon",
+    link: "https://www.amazon.com.br/dp/B0CXY44W49",
+    outraLoja: "Amazon (Uinnate, inox 304, 5 peças)", outroLink: "https://www.amazon.com.br/dp/B0FJLY12RB", outroPreco: 16055,
     imagem: "/presentes/kit-acessorios-banheiro.jpg",
   },
   {
@@ -397,20 +400,20 @@ export const presentes: Presente[] = [
   },
   {
     id: "lixeira-banheiro", categoria: "banheiro", escolhido: false,
-    nome: "Lixeira de banheiro com pedal 5 litros", cor: "Preta",
-    descricao: "Paramount, plástico com pedal.",
-    preco: 4499, consultadoEm: CONSULTA, loja: "Amazon",
-    link: "https://www.amazon.com.br/dp/B0GKGT7H7L",
-    outraLoja: "Mercado Livre (preta e inox)", outroLink: "https://www.mercadolivre.com.br/lixeira-de-banheiro-preta-inox-marmorizada-com-pedal-5-lts/p/MLB21311999", outroPreco: null,
+    nome: "Lixeira de aço com pedal 5 litros", cor: "Preta",
+    descricao: "Mor Retrô, em aço, com pedal.",
+    preco: 7505, consultadoEm: CONSULTA_DEZ, loja: "Amazon",
+    link: "https://www.amazon.com.br/dp/B07VC39463",
+    outraLoja: "Amazon (Brinox retangular matte, fechamento suave)", outroLink: "https://www.amazon.com.br/dp/B0GPF71Y1Z", outroPreco: 13833,
     imagem: "/presentes/lixeira-banheiro.jpg",
   },
   {
     id: "prateleiras-banheiro", categoria: "banheiro", escolhido: false,
-    nome: "Prateleiras sem furo (kit com 2)", cor: "Pretas",
-    descricao: "Autoadesivas, fundo vazado, 31 x 13,4 cm cada.",
-    preco: 3590, consultadoEm: CONSULTA, loja: "Amazon",
-    link: "https://www.amazon.com.br/dp/B0HLT7QBT9",
-    outraLoja: null, outroLink: null, outroPreco: null,
+    nome: "Prateleira porta-shampoo em inox", cor: "Preta",
+    descricao: "LUMAI, retangular, em aço inox para o box do banheiro.",
+    preco: 6640, consultadoEm: CONSULTA_DEZ, loja: "Amazon",
+    link: "https://www.amazon.com.br/dp/B0BVMW2XQM",
+    outraLoja: "Amazon (NearMoon inox 304, kit com 2, sem furo)", outroLink: "https://www.amazon.com.br/dp/B08GP98P9Z", outroPreco: 25352,
     imagem: "/presentes/prateleiras-banheiro.jpg",
   },
 
@@ -481,33 +484,33 @@ export const presentes: Presente[] = [
   },
   {
     id: "prendedores", categoria: "lavanderia", escolhido: false,
-    nome: "Kit de prendedores de roupa emborrachados (24 unidades)", cor: "Coloridos",
-    descricao: "Emborrachados e antideslizantes, para varal de roupas leves e pesadas.",
-    preco: 3290, consultadoEm: CONSULTA_22, loja: "Amazon",
-    link: "https://www.amazon.com.br/dp/B0H5DHS6VW",
-    outraLoja: "Amazon (Bettanin EsfreBom, 12 unidades)", outroLink: "https://www.amazon.com.br/dp/B07WNS4CHR", outroPreco: 1454,
+    nome: "Kit de prendedores de roupa em inox (40 unidades)", cor: "Inox",
+    descricao: "Aço inox antiferrugem e reforçado: não quebram como os de plástico.",
+    preco: 6640, consultadoEm: CONSULTA_DEZ, loja: "Amazon",
+    link: "https://www.amazon.com.br/dp/B0HD2WS6QC",
+    outraLoja: null, outroLink: null, outroPreco: null,
     imagem: "/presentes/prendedores.jpg",
   },
 
   // FERRAMENTAS E UTILIDADES -----------------------------------------
   {
     id: "lampadas-led", categoria: "utilidades", escolhido: false,
-    nome: "Lâmpadas LED 9 W (kit com 10)", cor: "Luz branca fria",
-    descricao: "Elgin, bivolt, base E27.",
-    preco: 3499, consultadoEm: CONSULTA_NOVOS, loja: "Amazon",
-    link: "https://www.amazon.com.br/dp/B0879Y4CY5",
-    outraLoja: null, outroLink: null, outroPreco: null,
+    nome: "Lâmpadas inteligentes Wi-Fi (kit com 2)", cor: "Coloridas (RGB)",
+    descricao: "Elgin Smart Color 10 W + 15 W, base E27. Funcionam com Alexa, Google e pelo celular.",
+    preco: 7652, consultadoEm: CONSULTA_DEZ, loja: "Amazon",
+    link: "https://www.amazon.com.br/dp/B0DVCG97MZ",
+    outraLoja: "Amazon (Elgin Smart Color, kit com 4)", outroLink: "https://www.amazon.com.br/dp/B0FPXJRJPH", outroPreco: 16983,
     imagem: "/presentes/lampadas-led.jpg",
   },
 
   // SALA E DECORAÇÃO ---------------------------------------------------
   {
     id: "luminaria", categoria: "sala", escolhido: false,
-    nome: "Luminária de mesa", cor: "Preta",
-    descricao: "Luminatti Viking, haste flexível, lâmpada E27 (não inclusa).",
-    preco: 3990, consultadoEm: CONSULTA, loja: "Amazon",
-    link: "https://www.amazon.com.br/dp/B08LRMDTJ3",
-    outraLoja: null, outroLink: null, outroPreco: null,
+    nome: "Luminária de mesa LED", cor: "Preta",
+    descricao: "QBuen, haste flexível, 5 tons de luz e 10 níveis de brilho, com memória da última configuração.",
+    preco: 9499, consultadoEm: CONSULTA_DEZ, loja: "Amazon",
+    link: "https://www.amazon.com.br/dp/B0F93DYN9D",
+    outraLoja: "Amazon (articulada estilo Pixar, preta)", outroLink: "https://www.amazon.com.br/dp/B0D5BZ3JQ3", outroPreco: 6450,
     imagem: "/presentes/luminaria.jpg",
   },
   {
