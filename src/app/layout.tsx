@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { evento } from "@/data/evento";
+import { reservasAtivas } from "@/lib/reservas-ativas";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -41,6 +42,20 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${fraunces.variable} ${manrope.variable} antialiased`}>
+      <head>
+        {reservasAtivas ? (
+          <>
+            {/* Consulta os presentes já escolhidos enquanto o resto da página carrega. */}
+            <link rel="preconnect" href="https://script.google.com" />
+            <link rel="preconnect" href="https://script.googleusercontent.com" />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.__reservas=fetch(${JSON.stringify(evento.reservasUrl)},{cache:"no-store"}).then(function(r){return r.json()}).catch(function(){});`,
+              }}
+            />
+          </>
+        ) : null}
+      </head>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

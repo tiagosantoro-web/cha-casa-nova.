@@ -30,6 +30,12 @@ O site deixa claro que o presente é opcional: no convite, no quadro "Presente �
 
 Uma planilha do Google guarda os presentes reservados. Quando um convidado confirma a escolha, o site reserva o item na planilha antes de abrir o WhatsApp. Se duas pessoas tentarem o mesmo item, só a primeira consegue; a segunda vê o aviso e escolhe outro. A lista de quem está com o site aberto se atualiza a cada 30 segundos e ao voltar para a aba.
 
+Para a página não esperar a planilha (que leva cerca de 2 s para responder), os itens escolhidos aparecem indisponíveis de imediato, por três caminhos:
+
+- **Na publicação:** `npm run build` roda antes [scripts/atualizar-reservas.mjs](scripts/atualizar-reservas.mjs), que grava a lista atual em `src/data/reservas-snapshot.json`. A página publicada já sai com esses itens marcados.
+- **No aparelho do convidado:** a última lista vista fica guardada no navegador e é usada se for mais nova que a da publicação.
+- **Na abertura:** um script no `<head>` ([src/app/layout.tsx](src/app/layout.tsx)) consulta a planilha enquanto o resto da página carrega.
+
 A planilha guarda só o id do presente e a data da reserva. Nome, acompanhante e mensagem continuam indo apenas no WhatsApp.
 
 Ligada em 21/11/2026: planilha na conta Google do casal, script implantado como app da Web e endereço preenchido em `reservasUrl`. Para refazer em outra conta:

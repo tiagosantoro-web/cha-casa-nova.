@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { evento } from "@/data/evento";
+import snapshot from "@/data/reservas-snapshot.json";
 import { reservasAtivas } from "./reservas-ativas";
 
 /**
@@ -13,22 +14,53 @@ export { reservasAtivas };
 
 const ATUALIZAR_A_CADA = 30_000;
 const EVENTO = "cha-casa-nova:reservas";
-let reservados: string[] = [];
+const CACHE = "cha-casa-nova:reservas";
+// Lista gravada no último build (scripts/atualizar-reservas.mjs): a página já abre com ela.
+const inicial = reservasAtivas ? snapshot.escolhidos : [];
+let reservados: string[] = inicial;
 
-function definir(ids: unknown) {
+/** Consulta iniciada por um script no <head> (layout.tsx), antes de o React carregar. */
+declare global {
+  interface Window {
+    __reservas?: Promise<unknown>;
+  }
+}
+
+function definir(ids: unknown, salvar = true) {
   if (!Array.isArray(ids)) return;
   const lista = ids.filter((id): id is string => typeof id === "string").sort();
+  if (salvar) {
+    try {
+      localStorage.setItem(CACHE, JSON.stringify({ em: Date.now(), escolhidos: lista }));
+    } catch {
+      // Navegação privada ou armazenamento bloqueado: segue sem cache.
+    }
+  }
   if (lista.join() === reservados.join()) return;
   reservados = lista;
   window.dispatchEvent(new Event(EVENTO));
 }
 
+/** Última lista vista neste aparelho, se for mais nova que a do build. */
+function usarCache() {
+  try {
+    const cache = JSON.parse(localStorage.getItem(CACHE) ?? "null");
+    if (cache && cache.em > snapshot.em) definir(cache.escolhidos, false);
+  } catch {
+    // Cache ausente ou inválido.
+  }
+}
+
+let primeira = true;
+
 export async function carregarReservas(): Promise<void> {
   if (!reservasAtivas) return;
   try {
-    const resposta = await fetch(evento.reservasUrl, { cache: "no-store" });
-    const dados = await resposta.json();
-    if (dados?.ok) definir(dados.escolhidos);
+    // A primeira leitura aproveita a consulta que já saiu no <head>.
+    const antecipada = primeira ? window.__reservas : undefined;
+    primeira = false;
+    const dados = (await antecipada) ?? (await (await fetch(evento.reservasUrl, { cache: "no-store" })).json());
+    if ((dados as { ok?: boolean })?.ok) definir((dados as { escolhidos?: unknown }).escolhidos);
   } catch {
     // Sem conexão: mantém a última lista conhecida e tenta de novo na próxima atualização.
   }
@@ -63,6 +95,7 @@ function inscrever(callback: () => void) {
 export function useReservas(): string[] {
   useEffect(() => {
     if (!reservasAtivas) return;
+    usarCache();
     carregarReservas();
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") carregarReservas();
@@ -76,5 +109,5 @@ export function useReservas(): string[] {
       document.removeEventListener("visibilitychange", aoVoltar);
     };
   }, []);
-  return useSyncExternalStore(inscrever, () => reservados, () => reservados);
+  return useSyncExternalStore(inscrever, () => reservados, () => inicial);
 }
